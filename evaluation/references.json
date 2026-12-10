@@ -1,0 +1,5 @@
+{
+  "overlap": {"intervals.py": "def overlap_minutes(start_a, end_a, start_b, end_b):\n    return max(0, min(end_a, end_b) - max(start_a, start_b))\n"},
+  "heater": {"thermostat.py": "def heater_on(reading, target, band=0, was_on=False):\n    if reading < target - band:\n        return True\n    if reading >= target + band:\n        return False\n    return was_on\n"},
+  "invoice": {"meter.py": "def billable_units(usage, bonus=0):\n    return max(0, usage - 10 - bonus)\n", "statement.py": "from meter import billable_units\n\n\ndef invoice_units(usage, carry, bonus=0):\n    return carry + billable_units(usage, bonus=bonus)\n"}
+}

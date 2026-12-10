@@ -1,0 +1,40 @@
+{
+  "overlap": {
+    "regression": [
+      ["intervals", [0, 10, 4, 14], {}, 6],
+      ["intervals", [1, 4, 4, 9], {}, 0],
+      ["intervals", [-8, -2, -7, -4], {}, 3]
+    ],
+    "change": [
+      ["intervals", [4, 14, 0, 10], {}, 6],
+      ["intervals", [9, 12, 0, 3], {}, 0],
+      ["intervals", [2, 2, -2, 6], {}, 0]
+    ]
+  },
+  "heater": {
+    "regression": [
+      ["thermostat", [18, 20], {}, true],
+      ["thermostat", [20, 20], {}, false],
+      ["thermostat", [25, 20], {}, false]
+    ],
+    "change": [
+      ["thermostat", [17, 20], {"band": 2}, true],
+      ["thermostat", [18, 20], {"band": 2, "was_on": false}, false],
+      ["thermostat", [21, 20], {"band": 2, "was_on": true}, true],
+      ["thermostat", [22, 20], {"band": 2, "was_on": true}, false]
+    ]
+  },
+  "invoice": {
+    "regression": [
+      ["meter", [7], {}, 0],
+      ["meter", [13], {}, 3],
+      ["statement", [18, 4], {}, 12]
+    ],
+    "change": [
+      ["meter", [17], {"bonus": 3}, 4],
+      ["statement", [15, 9], {"bonus": 12}, 9],
+      ["statement", [25, 3], {"bonus": 4}, 14],
+      ["statement", [20, 2], {"bonus": 3}, 49, [20, 3, 47]]
+    ]
+  }
+}
